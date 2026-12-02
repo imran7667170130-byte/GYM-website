@@ -1,4 +1,3 @@
-/* ================= RESET ================= */
 
 * {
     margin: 0;
@@ -1934,6 +1933,275 @@ footer {
     .contact-info h2 {
 
         font-size: 27px;
+
+    }
+
+}
+/* =========================================================
+   MEMBERSHIP MODAL
+========================================================= */
+
+.membership-modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.78);
+
+    backdrop-filter: blur(6px);
+
+    z-index: 9999;
+}
+
+
+/* OPEN MODAL */
+
+.membership-modal.active {
+    display: flex;
+}
+
+
+/* MODAL BOX */
+
+.membership-modal-box {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 520px;
+
+    padding: 40px;
+
+    background: #10161a;
+
+    border: 1px solid #30383d;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, 0.6);
+
+    animation: modalOpen 0.3s ease;
+}
+
+
+/* MODAL ANIMATION */
+
+@keyframes modalOpen {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+/* CLOSE BUTTON */
+
+.modal-close {
+
+    position: absolute;
+
+    top: 18px;
+    right: 18px;
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #30383d;
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 15px;
+
+    transition: 0.3s;
+}
+
+
+.modal-close:hover {
+
+    background: var(--orange);
+
+    border-color: var(--orange);
+
+}
+
+
+/* MODAL HEADING */
+
+.membership-modal-box h2 {
+
+    font-size: 32px;
+
+    line-height: 1.1;
+
+    margin-bottom: 10px;
+}
+
+
+.membership-modal-box h2 span {
+
+    color: var(--orange);
+}
+
+
+.modal-subtitle {
+
+    color: var(--gray);
+
+    font-size: 13px;
+
+    margin-bottom: 25px;
+}
+
+
+/* FORM */
+
+#membershipForm {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+
+.modal-input-row {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+}
+
+
+#membershipForm input,
+#membershipForm select {
+
+    width: 100%;
+
+    padding: 14px 15px;
+
+    background: #0b0f12;
+
+    border: 1px solid #30383d;
+
+    border-radius: 10px;
+
+    color: white;
+
+    outline: none;
+
+    font-size: 14px;
+}
+
+
+#membershipForm input::placeholder {
+
+    color: #777;
+}
+
+
+#membershipForm input:focus,
+#membershipForm select:focus {
+
+    border-color: var(--orange);
+
+}
+
+
+/* SELECT */
+
+#membershipForm select {
+
+    cursor: pointer;
+}
+
+
+#membershipForm select option {
+
+    background: #10161a;
+
+    color: white;
+}
+
+
+/* SUBMIT */
+
+.modal-submit {
+
+    width: 100%;
+
+    border: none;
+
+    cursor: pointer;
+
+    margin-top: 5px;
+}
+
+
+/* =========================================================
+   MODAL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .membership-modal {
+
+        padding: 15px;
+
+    }
+
+
+    .membership-modal-box {
+
+        padding: 30px 20px;
+
+        border-radius: 15px;
+
+    }
+
+
+    .membership-modal-box h2 {
+
+        font-size: 27px;
+
+    }
+
+
+    .modal-input-row {
+
+        grid-template-columns: 1fr;
+
+        gap: 15px;
 
     }
 
